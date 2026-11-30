@@ -1,0 +1,467 @@
+:root {
+  --paper: #eef1f5;
+  --card: #fbfcfe;
+  --ink: #1b2a41;
+  --muted: #6b7a90;
+  --line: #cfd7e3;
+  --k: #e07a1f;
+  --i: #2f6fdb;
+  --j: #8a4fd0;
+  --ok: #1f9d63;
+  --k-soft: #fdeedd;
+  --ok-soft: #d6f3e4;
+  --radius: 14px;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px clamp(14px, 4vw, 48px) 40px;
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* nền giấy kẻ ô, gợi sổ tay toán */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  line-height: 1.55;
+}
+
+.top {
+  max-width: 1200px;
+  margin: 0 auto 22px;
+}
+.top h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.top p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.tk {
+  color: var(--k);
+  font-family: var(--mono);
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas:
+    "graph matrix"
+    "graph explain"
+    "controls controls";
+}
+#graph-card {
+  grid-area: graph;
+}
+#matrix-card {
+  grid-area: matrix;
+}
+#explain-card {
+  grid-area: explain;
+}
+#controls-card {
+  grid-area: controls;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 6px 22px rgba(27, 42, 65, 0.07);
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.card-head h2 {
+  margin: 0;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+select {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* ---------- Đồ thị ---------- */
+#graph {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.edge path {
+  fill: none;
+  stroke: #8c9bb0;
+  stroke-width: 2;
+  transition:
+    stroke 0.35s,
+    stroke-width 0.35s;
+}
+.edge text,
+.virt text {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.edge.flash path {
+  stroke: var(--ok);
+  stroke-width: 3.5;
+}
+.virt path {
+  fill: none;
+  stroke: var(--k);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  opacity: 0.8;
+}
+.virt text {
+  fill: var(--k);
+}
+
+.node circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.node text {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 17px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+  transition: fill 0.35s;
+}
+.node.k circle {
+  fill: var(--k);
+  stroke: var(--k);
+}
+.node.i circle {
+  fill: var(--i);
+  stroke: var(--i);
+}
+.node.j circle {
+  fill: var(--j);
+  stroke: var(--j);
+}
+.node.k text,
+.node.i text,
+.node.j text {
+  fill: #fff;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.dot.k {
+  background: var(--k);
+}
+.dot.i {
+  background: var(--i);
+}
+.dot.j {
+  background: var(--j);
+}
+.dot.ok {
+  background: var(--ok);
+}
+
+/* ---------- Ma trận ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+#matrix {
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 0 auto;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+}
+#matrix th,
+#matrix td {
+  min-width: 52px;
+  height: 46px;
+  text-align: center;
+  border-radius: 8px;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+#matrix th {
+  color: var(--muted);
+  font-weight: 600;
+  background: transparent;
+}
+#matrix td {
+  background: #f1f4f9;
+}
+#matrix td.inf {
+  color: var(--muted);
+}
+#matrix td.band {
+  background: var(--k-soft);
+}
+#matrix td.src {
+  box-shadow: inset 0 0 0 2px var(--k);
+}
+#matrix td.target {
+  box-shadow: inset 0 0 0 3px var(--j);
+  font-weight: 700;
+}
+#matrix td.upd {
+  background: var(--ok-soft);
+  color: #0c6b40;
+  box-shadow: inset 0 0 0 3px var(--ok);
+  font-weight: 700;
+}
+#matrix th.hk {
+  color: var(--k);
+}
+#matrix th.hi {
+  color: var(--i);
+}
+#matrix th.hj {
+  color: var(--j);
+}
+#matrix th.hk,
+#matrix th.hi,
+#matrix th.hj {
+  font-weight: 800;
+}
+
+/* ---------- Giải thích + mã giả ---------- */
+#explain {
+  margin: 0 0 14px;
+  min-height: 4.6em;
+  font-size: 0.98rem;
+}
+#explain code {
+  font-family: var(--mono);
+  background: #eef2f8;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+#explain .good {
+  color: var(--ok);
+  font-weight: 700;
+}
+.code {
+  margin: 0;
+  padding: 12px 0;
+  background: #17233a;
+  color: #aebbd2;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  overflow-x: auto;
+  line-height: 1.8;
+}
+.code span {
+  display: block;
+  padding: 0 16px;
+  white-space: pre;
+  border-left: 3px solid transparent;
+  transition: background 0.25s;
+}
+.code span.soft {
+  background: rgba(255, 255, 255, 0.06);
+  color: #dbe4f3;
+}
+.code span.hot {
+  background: rgba(224, 122, 31, 0.28);
+  border-left-color: var(--k);
+  color: #fff;
+}
+.code span.done {
+  background: rgba(31, 157, 99, 0.32);
+  border-left-color: var(--ok);
+  color: #fff;
+}
+
+/* ---------- Điều khiển ---------- */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid;
+}
+.chip.k {
+  color: var(--k);
+  border-color: var(--k);
+}
+.chip.i {
+  color: var(--i);
+  border-color: var(--i);
+}
+.chip.j {
+  color: var(--j);
+  border-color: var(--j);
+}
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: var(--mono);
+}
+
+#scrub {
+  width: 100%;
+  accent-color: var(--ink);
+  margin: 0 0 12px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 16px;
+  min-width: 46px;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+button:hover {
+  background: #eef2f8;
+}
+button:active {
+  transform: translateY(1px);
+}
+button.primary {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  min-width: 104px;
+  font-weight: 700;
+}
+button.primary:hover {
+  background: #2a3d5c;
+}
+.speed {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.speed input {
+  width: 130px;
+  accent-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--i);
+  outline-offset: 2px;
+}
+
+.notes {
+  max-width: 1200px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.notes p {
+  margin: 0 0 6px;
+  max-width: 90ch;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "graph" "controls" "matrix" "explain";
+  }
+  .speed {
+    margin-left: 0;
+    width: 100%;
+  }
+  #matrix th,
+  #matrix td {
+    min-width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
