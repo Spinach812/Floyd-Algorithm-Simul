@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prim Simul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="../index.html">← Tất cả thuật toán</a>
+      <h1>Prim</h1>
+      <p>
+        Tìm cây khung nhỏ nhất: bắt đầu từ một đỉnh, mỗi lần thêm
+        <b class="tk">cạnh nhẹ nhất</b> nối cây hiện tại với một đỉnh chưa có
+        trong cây.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card" id="graph-card">
+        <div class="card-head">
+          <h2>Đồ thị</h2>
+          <div class="pickers">
+            <select id="graph-select" aria-label="Chọn đồ thị mẫu">
+              <option value="0">Đồ thị mẫu 1 (7 đỉnh)</option>
+              <option value="1">Đồ thị mẫu 2 (5 đỉnh)</option>
+            </select>
+            <label class="start"
+              >Đỉnh bắt đầu
+              <select id="start-select" aria-label="Chọn đỉnh bắt đầu"></select>
+            </label>
+          </div>
+        </div>
+        <svg
+          id="graph"
+          viewBox="0 0 600 420"
+          role="img"
+          aria-label="Đồ thị vô hướng có trọng số"
+        ></svg>
+        <ul class="legend">
+          <li><i class="dot tree"></i>đỉnh/cạnh trong cây</li>
+          <li><i class="dot cand"></i>cạnh ứng viên</li>
+          <li><i class="dot ok"></i>vừa được chọn</li>
+          <li><i class="dot dim"></i>cạnh bị loại (tạo chu trình)</li>
+        </ul>
+      </section>
+
+      <section class="card" id="cand-card">
+        <div class="card-head">
+          <h2>Cạnh ứng viên</h2>
+          <span class="hint" id="tset"></span>
+        </div>
+        <ul id="cands" class="cands"></ul>
+      </section>
+
+      <section class="card" id="explain-card">
+        <h2>Bước hiện tại</h2>
+        <p id="explain" aria-live="polite"></p>
+        <pre
+          class="code"
+          id="code"
+        ><span data-line="1">T = { s }      // s là đỉnh bắt đầu</span>
+<span data-line="2">while T chưa chứa đủ n đỉnh</span>
+<span data-line="3">  (u, v) = cạnh nhỏ nhất, u ∈ T, v ∉ T</span>
+<span data-line="4">  thêm v vào T, thêm cạnh (u, v) vào cây</span></pre>
+      </section>
+
+      <section class="card" id="controls-card">
+        <div class="status">
+          <span class="chip">Đỉnh: <b id="v-n">0</b>/<b id="v-N">0</b></span>
+          <span class="chip total">Tổng trọng số: <b id="v-w">0</b></span>
+          <span class="count" id="count"></span>
+        </div>
+        <input
+          type="range"
+          id="scrub"
+          min="0"
+          max="0"
+          value="0"
+          aria-label="Tua đến bước"
+        />
+        <div class="buttons">
+          <button id="b-first" title="Về đầu">⏮</button>
+          <button id="b-prev" title="Lùi 1 bước (←)">◀</button>
+          <button id="b-play" class="primary" title="Chạy / dừng (Space)">
+            ▶ Chạy
+          </button>
+          <button id="b-next" title="Tiến 1 bước (→)">▶</button>
+          <button id="b-last" title="Đến cuối">⏭</button>
+          <label class="speed"
+            >Tốc độ
+            <input type="range" id="speed" min="1" max="10" value="5" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="notes">
+      <p>
+        <b>Độ phức tạp:</b> O(V²) khi dùng mảng, O(E log V) khi dùng hàng đợi ưu
+        tiên (heap). <b>Điều kiện:</b> đồ thị vô hướng, liên thông.
+        <b>Vì sao đúng:</b> với mọi cách chia đỉnh làm hai nhóm, cạnh nhẹ nhất
+        nối hai nhóm luôn thuộc một cây khung nhỏ nhất. <b>Ứng dụng:</b> thiết
+        kế mạng điện, mạng cáp, đường ống với chi phí thấp nhất.
+      </p>
+      <p class="keys">Phím tắt: ← → để lùi/tiến, Space để chạy/dừng.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

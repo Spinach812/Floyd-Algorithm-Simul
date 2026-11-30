@@ -465,3 +465,21 @@ button.primary:hover {
     transition: none !important;
   }
 }
+
+/* ---------- Link về trang chủ ---------- */
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.back:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}

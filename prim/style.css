@@ -1,0 +1,478 @@
+:root {
+  --paper: #eef1f5;
+  --card: #fbfcfe;
+  --ink: #1b2a41;
+  --muted: #6b7a90;
+  --line: #cfd7e3;
+  --tree: #2f6fdb;
+  --cand: #e07a1f;
+  --ok: #1f9d63;
+  --edge: #9aa8bc;
+  --cand-soft: #fdeedd;
+  --ok-soft: #d6f3e4;
+  --radius: 14px;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px clamp(14px, 4vw, 48px) 40px;
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  line-height: 1.55;
+}
+
+.top {
+  max-width: 1200px;
+  margin: 0 auto 22px;
+}
+.top h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.top p {
+  margin: 6px 0 0;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.tk {
+  color: var(--cand);
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas:
+    "graph cand"
+    "graph explain"
+    "controls controls";
+}
+#graph-card {
+  grid-area: graph;
+}
+#cand-card {
+  grid-area: cand;
+}
+#explain-card {
+  grid-area: explain;
+}
+#controls-card {
+  grid-area: controls;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 6px 22px rgba(27, 42, 65, 0.07);
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.card-head h2 {
+  margin: 0;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--mono);
+}
+
+.pickers {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+select {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* ---------- Đồ thị ---------- */
+#graph {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.edge line {
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition:
+    stroke 0.35s,
+    stroke-width 0.35s;
+}
+.edge text {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.edge.dim line {
+  stroke: #d6dde8;
+  stroke-dasharray: 2 6;
+}
+.edge.dim text {
+  fill: #a8b3c3;
+}
+.edge.cand line {
+  stroke: var(--cand);
+  stroke-width: 3.5;
+  stroke-dasharray: 8 6;
+}
+.edge.cand text {
+  fill: var(--cand);
+}
+.edge.tree line {
+  stroke: var(--tree);
+  stroke-width: 5;
+}
+.edge.tree text {
+  fill: var(--tree);
+}
+.edge.chosen line {
+  stroke: var(--ok);
+  stroke-width: 6;
+}
+.edge.chosen text {
+  fill: var(--ok);
+}
+
+.node circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.node text {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 17px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+.node.in circle {
+  fill: var(--tree);
+  stroke: var(--tree);
+}
+.node.new circle {
+  fill: var(--ok);
+  stroke: var(--ok);
+}
+.node.in text,
+.node.new text {
+  fill: #fff;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.dot.tree {
+  background: var(--tree);
+}
+.dot.cand {
+  background: var(--cand);
+}
+.dot.ok {
+  background: var(--ok);
+}
+.dot.dim {
+  background: #cbd4e1;
+}
+
+/* ---------- Danh sách cạnh ứng viên ---------- */
+.cands {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-height: 120px;
+  align-content: start;
+}
+.cands li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 1.02rem;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: #f1f4f9;
+  transition: background 0.3s;
+}
+.cands li b {
+  font-weight: 600;
+}
+.cands li.min {
+  background: var(--ok-soft);
+  box-shadow: inset 0 0 0 2px var(--ok);
+  color: #0c6b40;
+}
+.cands li.min::after {
+  content: "nhỏ nhất";
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  margin-left: 12px;
+}
+.cands li .w {
+  margin-left: auto;
+  font-weight: 700;
+}
+.cands li.min .w {
+  margin-right: 0;
+}
+.cands .empty {
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  padding-left: 0;
+}
+
+/* ---------- Giải thích + mã giả ---------- */
+#explain {
+  margin: 0 0 14px;
+  min-height: 4.6em;
+  font-size: 0.98rem;
+}
+#explain code {
+  font-family: var(--mono);
+  background: #eef2f8;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+#explain .good {
+  color: var(--ok);
+  font-weight: 700;
+}
+.code {
+  margin: 0;
+  padding: 12px 0;
+  background: #17233a;
+  color: #aebbd2;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  overflow-x: auto;
+  line-height: 1.8;
+}
+.code span {
+  display: block;
+  padding: 0 16px;
+  white-space: pre;
+  border-left: 3px solid transparent;
+  transition: background 0.25s;
+}
+.code span.soft {
+  background: rgba(255, 255, 255, 0.06);
+  color: #dbe4f3;
+}
+.code span.hot {
+  background: rgba(224, 122, 31, 0.28);
+  border-left-color: var(--cand);
+  color: #fff;
+}
+.code span.done {
+  background: rgba(31, 157, 99, 0.32);
+  border-left-color: var(--ok);
+  color: #fff;
+}
+
+/* ---------- Điều khiển ---------- */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--tree);
+  color: var(--tree);
+}
+.chip.total {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: var(--mono);
+}
+
+#scrub {
+  width: 100%;
+  accent-color: var(--ink);
+  margin: 0 0 12px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 16px;
+  min-width: 46px;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+button:hover {
+  background: #eef2f8;
+}
+button:active {
+  transform: translateY(1px);
+}
+button.primary {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  min-width: 104px;
+  font-weight: 700;
+}
+button.primary:hover {
+  background: #2a3d5c;
+}
+.speed {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.speed input {
+  width: 130px;
+  accent-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tree);
+  outline-offset: 2px;
+}
+
+.notes {
+  max-width: 1200px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.notes p {
+  margin: 0 0 6px;
+  max-width: 90ch;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "graph" "controls" "cand" "explain";
+  }
+  .speed {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Link về trang chủ ---------- */
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.back:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minh họa thuật toán Floyd–Warshall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="../index.html">← Tất cả thuật toán</a>
+      <h1>Floyd–Warshall</h1>
+      <p>
+        Tìm đường đi ngắn nhất giữa mọi cặp đỉnh: lần lượt thử cho phép đi qua
+        từng đỉnh <b class="tk">k</b> làm trạm trung gian.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card" id="graph-card">
+        <div class="card-head">
+          <h2>Đồ thị</h2>
+          <select id="graph-select" aria-label="Chọn đồ thị mẫu">
+            <option value="0">Đồ thị mẫu 1 (5 đỉnh)</option>
+            <option value="1">Đồ thị mẫu 2 (4 đỉnh, có cạnh âm)</option>
+          </select>
+        </div>
+        <svg
+          id="graph"
+          viewBox="0 0 600 420"
+          role="img"
+          aria-label="Đồ thị có hướng có trọng số"
+        ></svg>
+        <ul class="legend">
+          <li><i class="dot k"></i>k: đỉnh trung gian</li>
+          <li><i class="dot i"></i>i: đỉnh nguồn</li>
+          <li><i class="dot j"></i>j: đỉnh đích</li>
+          <li><i class="dot ok"></i>vừa cập nhật</li>
+        </ul>
+      </section>
+
+      <section class="card" id="matrix-card">
+        <div class="card-head">
+          <h2>Ma trận khoảng cách D</h2>
+          <span class="hint">hàng i → cột j</span>
+        </div>
+        <div class="table-wrap"><table id="matrix"></table></div>
+      </section>
+
+      <section class="card" id="explain-card">
+        <h2>Bước hiện tại</h2>
+        <p id="explain" aria-live="polite"></p>
+        <pre class="code" id="code"><span data-line="1">for k = 0 … n-1</span>
+<span data-line="2">  for i = 0 … n-1</span>
+<span data-line="3">    for j = 0 … n-1</span>
+<span data-line="4">      if D[i][k] + D[k][j] &lt; D[i][j]</span>
+<span data-line="5">        D[i][j] = D[i][k] + D[k][j]</span></pre>
+      </section>
+
+      <section class="card" id="controls-card">
+        <div class="status">
+          <span class="chip k">k = <b id="v-k">–</b></span>
+          <span class="chip i">i = <b id="v-i">–</b></span>
+          <span class="chip j">j = <b id="v-j">–</b></span>
+          <span class="count" id="count"></span>
+        </div>
+        <input
+          type="range"
+          id="scrub"
+          min="0"
+          max="0"
+          value="0"
+          aria-label="Tua đến bước"
+        />
+        <div class="buttons">
+          <button id="b-first" title="Về đầu">⏮</button>
+          <button id="b-prev" title="Lùi 1 bước (←)">◀</button>
+          <button id="b-play" class="primary" title="Chạy / dừng (Space)">
+            ▶ Chạy
+          </button>
+          <button id="b-next" title="Tiến 1 bước (→)">▶</button>
+          <button id="b-last" title="Đến cuối">⏭</button>
+          <label class="speed"
+            >Tốc độ
+            <input type="range" id="speed" min="1" max="10" value="6" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="notes">
+      <p>
+        <b>Độ phức tạp:</b> thời gian O(V³), bộ nhớ O(V²). <b>Cạnh âm:</b> xử lý
+        được nếu không có chu trình âm; nếu cuối thuật toán có D[i][i] &lt; 0
+        thì đồ thị có chu trình âm. <b>Ứng dụng:</b> bao đóng bắc cầu, tìm tâm
+        đồ thị, định tuyến mạng nhỏ.
+      </p>
+      <p class="keys">Phím tắt: ← → để lùi/tiến, Space để chạy/dừng.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
